@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3,000 Subscriber Goal</title>
+<style>
+  body {
+    margin: 0;
+    background: #0d1117;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    text-align: center;
+    padding: 20px 30px;
+    border-radius: 15px;
+    background: #161b22;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.6);
+    width: 100%;
+    max-width: 480px;
+  }
+  .title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .current {
+    font-size: 60px;
+    font-weight: 900;
+    margin: 8px 0;
+  }
+  .bar-bg {
+    width: 100%;
+    background: #2e333b;
+    height: 26px;
+    border-radius: 13px;
+    margin: 14px 0;
+  }
+  .bar-fill {
+    height: 26px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #4ade80, #22d3ee);
+    width: 0%;
+    transition: width 0.8s ease-out;
+  }
+  .percent {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .remaining {
+    font-size: 18px;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="title">Subscriber Goal — 3,000</div>
+  <div id="currentCount" class="current">--</div>
+
+  <div class="bar-bg">
+    <div id="fillBar" class="bar-fill"></div>
+  </div>
+
+  <div id="pctText" class="percent">0%</div>
+  <div id="remainingText" class="remaining">Loading…</div>
+</div>
+
+<script>
+// Set your current subscriber count here:
+let currentSubs = 0;
+
+// Maximum goal
+const GOAL = 3000;
+
+function update() {
+  // Clamp current
+  currentSubs = Math.max(0, Math.min(currentSubs, GOAL));
+
+  const pct = Math.round((currentSubs / GOAL) * 100);
+  document.getElementById('currentCount').innerText = currentSubs.toLocaleString();
+  document.getElementById('fillBar').style.width = pct + '%';
+  document.getElementById('pctText').innerText = pct + '%';
+
+  const remaining = GOAL - currentSubs;
+  document.getElementById('remainingText').innerText =
+    remaining > 0
+    ? remaining.toLocaleString() + ' left to 3,000'
+    : 'Goal reached 🎉';
+}
+update();
+</script>
+
+</body>
+</html>
